@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Minimal AI Chatbot</title>
+	<script src="/socket.io/socket.io.js"></script>
+	<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+	<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+	<div class="app">
+				<!-- Notification Area -->
+				<div id="notificationArea" class="notification-area"></div>
+		
+		<aside class="sidebar">
+			<div class="brand">AI Chat</div>
+			<button id="newChatBtn" class="primary">+ New Chat</button>
+			<ul id="chatList" class="chat-list"></ul>
+			<div class="upload-block">
+				<div class="upload-title">Documents</div>
+				<p class="upload-note">Upload PDFs to augment chat.</p>
+				<div class="collection-selector">
+					<label for="uploadCollection">Collection:</label>
+					<select id="uploadCollection">
+						<option value="default">default</option>
+					</select>
+					<button id="addCollectionBtn" class="secondary" title="Add collection">+</button>
+				</div>
+				<input type="file" id="fileInput" accept=".pdf" style="display: none;" />
+				<button id="uploadBtn" class="secondary">Upload Document</button>
+				<ul id="docList" class="doc-list"></ul>
+			</div>
+		</aside>
+
+		<main class="chat">
+			<header class="chat-header">
+				<div id="chatTitle">Untitled Chat</div>
+				<div class="collection-selector">
+					<label for="queryCollection">Search in:</label>
+					<select id="queryCollection">
+						<option value="all">all</option>
+						<option value="default">default</option>
+					</select>
+				</div>
+			</header>
+
+			<section id="messages" class="messages" aria-live="polite"></section>
+
+			<form id="inputForm" class="input-row">
+				<input id="userInput" type="text" placeholder="Type a message..." autocomplete="off" />
+				<button id="sendBtn" class="primary" type="submit">Send</button>
+			</form>
+		</main>
+	</div>
+
+	<script src="script.js"></script>
+</body>
+</html>
